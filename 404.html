@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>현장지원포털 주소가 바뀌었습니다</title>
+<meta property="og:title" content="홈루덴스 현장지원포털">
+<meta property="og:image" content="https://field.homeludens.co.kr/og-v2.png">
+<meta property="og:url" content="https://field.homeludens.co.kr/">
+<script>
+/* 옛 주소(as.homeludens.co.kr) → 새 주소. 경로·#건 번호는 그대로 넘긴다.
+   이 주소에 등록돼 있던 알림은 지운다(새 주소에서 다시 켜면 두 번 오지 않게). 원본: homeludens_materials/as-redirect/ */
+(function(){
+  var to = 'https://field.homeludens.co.kr' + location.pathname + '?from=as' + location.hash;
+  var go = function(){ location.replace(to); };
+  setTimeout(go, 1500);
+  if (!('serviceWorker' in navigator)) return go();
+  navigator.serviceWorker.getRegistrations().then(function(rs){
+    return Promise.all(rs.map(function(r){
+      return (r.pushManager ? r.pushManager.getSubscription() : Promise.resolve(null))
+        .then(function(s){ return s && s.unsubscribe(); }).catch(function(){})
+        .then(function(){ return r.unregister(); });
+    }));
+  }).then(go, go);
+})();
+</script>
+<style>body{font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;margin:0;padding:48px 16px;text-align:center;color:#1d2532;background:#f5f6f3}a{color:#627e49;font-weight:600}</style>
+</head>
+<body><p>현장지원포털 주소가 바뀌었습니다.</p><p><a href="https://field.homeludens.co.kr/">field.homeludens.co.kr</a> 로 이동합니다.</p></body>
+</html>
